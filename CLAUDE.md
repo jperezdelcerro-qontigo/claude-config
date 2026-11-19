@@ -98,6 +98,7 @@ Example: `AN-2365 => Adding new feature`
 
 - Ticket number comes first (e.g. `AN-2365`), then ` => `, then a short description.
 - Take the ticket from the branch name if it contains one; otherwise ask me. Never invent a ticket number.
+- **Exception: in the `claude-config` repo, never add a ticket prefix.** Use just a short description (e.g. `Skip comment when transition fails`). The ticket format is for all other repos.
 - Don't commit or push unless I ask.
 
 ## 8. Python Environment Lookup (per repo)
