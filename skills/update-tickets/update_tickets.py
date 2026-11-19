@@ -46,8 +46,10 @@ def transition_to_status(jira, issue_key, target_status):
     if transition_id:
         jira.transition_issue(issue_key, transition_id)
         print(f"✅ Transitioned {construct_jira_ticket_url(issue_key)} to '{target_status}'")
+        return True
     else:
         print(f"⚠️ No transition found to '{target_status}' for {construct_jira_ticket_url(issue_key)}")
+        return False
 
 def parse_ticket_string(ticket_string):
     return [ticket.strip() for ticket in re.split(r'[,\s]+', ticket_string.strip()) if ticket.strip()]
@@ -100,8 +102,8 @@ def main():
                 update_fix_version_and_gallery(jira, ticket, "UI Gallery Master")
             else: 
                 update_environment(jira, ticket, args.env)
-                transition_to_status(jira, ticket, "Needs testing")
-                add_comment(jira, ticket, args.user, args.env)
+                if transition_to_status(jira, ticket, "Needs testing"):
+                    add_comment(jira, ticket, args.user, args.env)
         except Exception as e:
             print(f"❌ Error processing {construct_jira_ticket_url(ticket)}: {e}")
 
